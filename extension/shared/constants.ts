@@ -345,8 +345,13 @@ export const AUTOLOCK_MINUTES = 10;
 /** Supported auto-lock choices. Zero preserves the explicit "Never" preference. */
 export const AUTOLOCK_ALLOWED_MINUTES = [0, 1, 5, 10, 15, 30, 60, 240] as const;
 
-/** Default RPC endpoint URL */
-export const RPC_ENDPOINT = 'rpc.nockbox.org';
+/**
+ * Default RPC endpoint URL. NockScan sends no CORS allow-origin header; the
+ * extension reaches it through the host access its content-script matches grant.
+ */
+export const RPC_ENDPOINT = 'api.nockscan.com';
+/** Previous default; a stored copy of it is treated as "no custom RPC". */
+export const LEGACY_RPC_ENDPOINT = 'rpc.nockbox.org';
 
 /** Default Chain ID */
 export const CHAIN_ID = 'nockchain-1';

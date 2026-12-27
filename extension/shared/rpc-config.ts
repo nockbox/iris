@@ -9,7 +9,7 @@ import {
   DEFAULT_COINBASE_TIMELOCK_BLOCKS,
   DEFAULT_TX_ENGINE_ACTIVATION_HEIGHTS,
 } from '@nockbox/iris-sdk';
-import { STORAGE_KEYS, RPC_ENDPOINT } from './constants';
+import { STORAGE_KEYS, RPC_ENDPOINT, LEGACY_RPC_ENDPOINT } from './constants';
 
 /**
  * Activation heights for tx engine settings.
@@ -149,7 +149,12 @@ export async function getEffectiveRpcConfig(): Promise<RpcConfig> {
       : defaultRpcConfig.blockExplorerUrl;
 
   const merged: RpcConfig = {
-    rpcUrl: stored.rpcUrl != null && stored.rpcUrl !== '' ? stored.rpcUrl : defaultRpcConfig.rpcUrl,
+    // Saving the settings form stores the URL even when it was the default, so
+    // a stored legacy default follows the current default instead of pinning it.
+    rpcUrl:
+      stored.rpcUrl && !stored.rpcUrl.includes(LEGACY_RPC_ENDPOINT)
+        ? stored.rpcUrl
+        : defaultRpcConfig.rpcUrl,
     networkName: stored.networkName ?? defaultRpcConfig.networkName,
     blockExplorerUrl,
     txEngineActivationHeights:
