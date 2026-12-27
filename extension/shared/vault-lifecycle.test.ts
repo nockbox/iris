@@ -19,6 +19,7 @@ vi.mock('./wallet-crypto', () => ({
   deriveAddress: vi.fn(async () => 'account'),
   deriveAddressFromMaster: vi.fn(async () => 'account'),
   validateMnemonic: vi.fn(() => true),
+  normalizeAndValidateMnemonic: vi.fn((mnemonic: string) => mnemonic),
 }));
 
 vi.mock('@nockbox/iris-sdk', () => ({
